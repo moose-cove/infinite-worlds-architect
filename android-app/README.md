@@ -75,11 +75,13 @@ Tested on 2026-12-23:
 
 - **Page bridge:** 8 tests in Chromium against the demo page, covering typing, undo, options, sending, dialogs, and spotting new turns.
 - **Live site:** the bridge loads on the real `infiniteworlds.app` home page and correctly finds no play screen there. The play-screen selectors were checked against the layout the site serves, **but no real turn has been played through the app.** Getting further means accepting IW's terms as a player.
-- **Kotlin:** 5 unit tests for commands, spoken punctuation and splitting speech.
+- **App logic:** 15 JVM tests. Ten of them run the real activity in Robolectric with a scripted recognizer and page: dictating, sending mid-phrase, stopping, silence, recognizer failures, and the hands-free loop.
+- **On Android 14 (emulator):** the app installs, starts, lays out correctly, opens its menu and reports a failed page load.
+- **Not tested:** a real microphone, a real text-to-speech voice, and the bridge inside a real Android WebView. The emulator available had no hardware acceleration, and its WebView crashed on any JavaScript, including a one-line test page without this app's code. The offline demo on a phone covers all three in about a minute.
 
 ## Next steps, roughly in order of value
 
-1. Play a few real turns on a phone and fix whatever the bridge gets wrong.
+1. Run the offline demo on a phone, then play a few real turns, and fix whatever the bridge gets wrong.
 2. Custom vocabulary: bias recognition towards the character names in the current turn (`RecognizerIntent.EXTRA_BIASING_STRINGS`, Android 13+).
 3. Handle pop-ups by voice ("okay", "cancel"), which hands-free play currently stops at.
 4. Remove the recognizer's start chime between phrases, using segmented sessions (Android 13+) or an on-device Whisper model.

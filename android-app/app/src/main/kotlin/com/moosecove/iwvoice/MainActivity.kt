@@ -15,6 +15,7 @@ import android.widget.TextView
 import android.widget.ToggleButton
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.lifecycle.Lifecycle
 
@@ -46,6 +47,7 @@ class MainActivity : ComponentActivity(), SpeechInput.Listener, IwPage.Listener 
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
         setContentView(R.layout.main)
         status = findViewById(R.id.status)
         transcript = findViewById(R.id.transcript)
