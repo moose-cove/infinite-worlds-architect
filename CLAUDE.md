@@ -110,6 +110,8 @@ dev-docs/
 
 user-scripts/                    # Browser userscripts for the IW web app (not part of the plugin)
 
+android-app/                     # Android voice-dictation prototype for the IW web app (not part of the plugin; own Gradle build, see its README.md)
+
 .claude-plugin/
 ├── plugin.json         # Plugin manifest (includes inline `mcpServers` config for the iw-json-tools stdio server)
 └── marketplace.json    # Marketplace index entry

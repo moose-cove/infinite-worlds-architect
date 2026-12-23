@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">IW Voice</string>
+
+    <string name="mic_start">Start dictating</string>
+    <string name="mic_stop">Stop dictating</string>
+    <string name="read_aloud">Read aloud</string>
+    <string name="send">Send</string>
+    <string name="more_options">More options</string>
+
+    <string name="hint_idle">Tap the mic and say what you do.</string>
+    <string name="status_ready">Ready</string>
+    <string name="status_draft">Your action</string>
+    <string name="status_listening">Listening</string>
+    <string name="status_finishing">Finishing</string>
+    <string name="status_waiting">Waiting for the next turn</string>
+    <string name="status_reading">Reading aloud. Tap the mic to interrupt.</string>
+
+    <string name="menu_hands_free">Hands-free: read, then listen</string>
+    <string name="menu_read_turn">Read this turn</string>
+    <string name="menu_help">Voice commands</string>
+    <string name="menu_demo">Open offline demo</string>
+    <string name="menu_live">Open Infinite Worlds</string>
+    <string name="menu_reload">Reload page</string>
+
+    <string name="help_title">Voice commands</string>
+    <string name="help_body">Say a command on its own, after a pause. Anything else is typed as part of your action.\n\n“Send it” or “take action”: play the turn\n“Option two”: copy a suggested action into the box\n“Scratch that”: remove the last phrase\n“Clear everything”: empty the box\n“Read the turn”: hear the story\n“Read the options”: hear the suggested actions\n“Stop listening”: turn the mic off\n\nWhile dictating, say “open quote”, “close quote”, “comma”, “question mark”, “new line” or “new paragraph” for punctuation.\n\nSending a turn can use Infinite Worlds credits.</string>
+    <string name="close">Close</string>
+
+    <string name="err_no_page">Voice control isn’t available on this page.</string>
+    <string name="err_no_field">There’s nowhere to type here. Open a game or tap a text field first.</string>
+    <string name="err_dialog">A pop-up is open. Close it on screen, then try again.</string>
+    <string name="err_empty">Say or type an action before sending.</string>
+    <string name="err_busy">The last turn is still running.</string>
+    <string name="err_nothing_to_undo">There’s nothing to remove.</string>
+    <string name="err_changed">The text has changed since you dictated it, so edit it by hand.</string>
+    <string name="err_no_option">That option isn’t on screen.</string>
+    <string name="err_no_story">There’s no story text on screen to read.</string>
+    <string name="err_load">The page didn’t load. Check your connection, then choose Reload page.</string>
+    <string name="err_no_recognizer">This phone has no speech recognition service. Install or enable Speech Recognition &amp; Synthesis from Google.</string>
+    <string name="err_mic_permission">Dictation needs the microphone. Allow it in Settings › Apps › IW Voice › Permissions.</string>
+    <string name="err_speech_network">Speech recognition couldn’t reach its server. Check your connection.</string>
+    <string name="err_speech_language">Speech recognition isn’t set up for this phone’s language.</string>
+    <string name="err_speech_other">Speech recognition stopped (code %1$d). Tap the mic to try again.</string>
+    <string name="err_tts">This phone has no working text-to-speech voice.</string>
+
+    <string name="spoken_option">Option %1$d: %2$s.</string>
+</resources>

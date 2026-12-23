@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="panel">#F3F1EA</color>
+    <color name="panel_line">#D8D4C8</color>
+    <color name="ink">#22252B</color>
+    <color name="ink_soft">#5C6068</color>
+    <color name="accent">#2F6F4F</color>
+    <color name="on_accent">#FFFFFF</color>
+    <color name="live">#B3372B</color>
+    <color name="button">#E3DFD3</color>
+    <color name="launcher_background">#2F6F4F</color>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="panel">#1E2025</color>
+    <color name="panel_line">#34373F</color>
+    <color name="ink">#ECEAE4</color>
+    <color name="ink_soft">#A6A9B0</color>
+    <color name="accent">#7CC4A0</color>
+    <color name="on_accent">#10231A</color>
+    <color name="live">#E5695C</color>
+    <color name="button">#33363E</color>
+</resources>

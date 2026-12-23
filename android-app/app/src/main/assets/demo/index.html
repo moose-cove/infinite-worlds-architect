@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo adventure (offline)</title>
+<!-- A stand-in for the IW play screen: same element roles, icon classes and labels that
+     iw-bridge.js looks for, canned story text, no network and no credits. -->
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; font: 17px/1.55 Georgia, serif; background: light-dark(#fbfaf7, #17181c); color: light-dark(#22252b, #e6e4de); }
+  header { font: 600 13px system-ui; padding: 10px 16px; background: light-dark(#e9e4d8, #22242a); }
+  main { padding: 4px 16px 24px; max-width: 42rem; margin: auto; }
+  .turn-title, .prompt, .toolbar, .anvil-role-secondary-text { font: 14px system-ui; opacity: .75; }
+  button { font: 15px system-ui; padding: 10px 14px; border-radius: 8px; border: 1px solid #8886; background: light-dark(#fff, #2a2d34); color: inherit; }
+  .suggestion { display: block; width: 100%; text-align: left; margin: 8px 0; }
+  textarea { box-sizing: border-box; width: 100%; min-height: 5.5em; font: inherit; padding: 10px; border-radius: 8px; border: 1px solid #8889; background: light-dark(#fff, #202228); color: inherit; }
+  #take { background: #2f6f4f; color: #fff; border: 0; margin-top: 8px; }
+  #take:disabled { opacity: .45; }
+  .fa-arrow-right::before { content: "→ "; font-style: normal; }
+  .wc-modal { display: none; position: fixed; inset: 0; background: #0008; }
+  .wc-modal > div { margin: 30vh 24px 0; padding: 20px; border-radius: 12px; background: light-dark(#fff, #2a2d34); }
+</style>
+</head>
+<body>
+<header class="iw-top-bar">Offline demo · no account, no credits</header>
+<div id="appGoesHere"><main>
+  <p class="notice">Holiday sale ends soon!</p>
+  <p class="turn-title" id="title"></p>
+  <p class="anvil-role-secondary-text" id="own-action"></p>
+  <div id="story"></div>
+  <p class="toolbar"><button id="items-toggle"><i class="fa fa-lock"></i>Hidden items</button></p>
+  <div id="items" hidden><p>Hidden Tracked Items</p><p>Lantern oil: 3</p></div>
+  <div id="options"></div>
+  <p class="prompt">Or type any action you want below:</p>
+  <textarea id="box" aria-label="Your action"></textarea>
+  <button id="take"><i class="fa fa-arrow-right"></i>Take action</button>
+  <p class="toolbar"><button disabled>Next turn <i class="fa fa-arrow-right"></i></button></p>
+</main></div>
+<div class="wc-modal" role="alertdialog" aria-modal="true" id="alert"><div><p>You find a brass key.</p><button id="ok">OK</button></div></div>
+<script>
+  const TURNS = [
+    { story: ["Rain drums on the lighthouse roof. The lamp above you has been dark for <em>three</em> nights, and tonight a ship's bell is ringing somewhere out past the rocks.", "“You heard it too,” says Maren, the keeper's daughter. She does not sound glad about it."],
+      options: ["Ask Maren who is on the ship", "Climb to the lamp room", "Take the lantern down to the rocks"] },
+    { story: ["Maren pulls her shawl tight. “Nobody is on it,” she says. “That is what worries me.”", "The bell rings twice more, closer, and the stairwell door swings open by itself."],
+      options: ["Close the door and bar it", "Call up the stairs"] },
+    { story: ["The sound stops. In the quiet you can hear slow footsteps overhead, pacing a circle around the dead lamp."],
+      options: ["Go up with the lantern lit", "Wait for the footsteps to stop", "Leave the lighthouse"] },
+  ];
+  const $ = (id) => document.getElementById(id);
+  let turn = 0;
+  function render(lead) {
+    const t = TURNS[turn % TURNS.length];
+    $("title").textContent = "The Dark Lamp - Visitor, Turn " + (turn + 1);
+    $("story").innerHTML = t.story.map((p) => "<p>" + p + "</p>").join("");
+    $("own-action").textContent = lead ? "You: " + lead : "";
+    $("options").replaceChildren(...t.options.map((label) => {
+      const b = document.createElement("button");
+      b.className = "suggestion";
+      b.innerHTML = '<i class="fa fa-arrow-right"></i>';
+      b.append(label);
+      b.onclick = () => act(label);
+      return b;
+    }));
+  }
+  function act(text) {
+    if (!text.trim()) return;
+    window.demoActions = (window.demoActions || []).concat(text);
+    $("take").disabled = true;
+    $("options").replaceChildren();
+    setTimeout(() => {
+      turn += 1;
+      $("box").value = "";
+      render(text);
+      $("take").disabled = false;
+    }, 1500);
+  }
+  $("take").onclick = () => act($("box").value);
+  $("items-toggle").onclick = () => { $("items").hidden = !$("items").hidden; };
+  $("ok").onclick = () => { $("alert").style.display = "none"; };
+  render();
+</script>
+</body>
+</html>
