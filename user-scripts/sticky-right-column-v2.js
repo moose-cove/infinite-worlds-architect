@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Infinite Worlds Sticky Right Column (v2)
 // @namespace    https://infiniteworlds.app/
-// @version      2.1.0
+// @version      2.2.0
 // @description  Keep the right image/control column sticky and fit it in viewport height.
 // @match        https://infiniteworlds.app/*
 // @icon         https://infinite-worlds-images.us-east-1.linodeobjects.com/00000__logo_square_on_background_512.jpg
@@ -17,10 +17,13 @@
     const STYLE_ID = "iw-sticky-style-v2";
 
     const MIN_WIDTH = 769;
-    const TOP_GAP_PX = 12;
+    const TOP_GAP_PX = 6;
     const TOP_VAR = "--iw-sticky-top";
-    const VIEWPORT_BOTTOM_GAP = 8;
+    const VIEWPORT_BOTTOM_GAP = 4;
     const MIN_IMAGE_HEIGHT = 140;
+    // Spacing of the button rows below the image.
+    const ROW_GAP_PX = 2;
+    const ROW_PADDING_PX = 3;
 
     function ensureStyle() {
         if (document.getElementById(STYLE_ID)) return;
@@ -33,7 +36,31 @@
           top: var(${TOP_VAR}, ${TOP_GAP_PX}px) !important;
           align-self: flex-start !important;
           z-index: 2 !important;
+          padding-bottom: 0 !important;
         }
+      }
+
+      /* Nested columns carry padding offset by a negative margin, which still adds height. */
+      .${STICKY_CLASS} .anvil-panel-col {
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+      }
+
+      /* Give the column's side margins to the image. */
+      .${STICKY_CLASS} > .col-padding {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+
+      /* Close up the gaps around the image and between the button rows below it. */
+      .${STICKY_CLASS} .anvil-spacing-above-small { margin-top: 0 !important; }
+      .${STICKY_CLASS} .anvil-spacing-below-small { margin-bottom: 0 !important; }
+      .${STICKY_CLASS} .flow-panel { margin-top: ${ROW_GAP_PX}px !important; }
+      .${STICKY_CLASS} .flow-panel .btn { min-height: 0 !important; }
+      .${STICKY_CLASS} .flow-panel .btn,
+      .${STICKY_CLASS} .flow-panel .label-text {
+        padding-top: ${ROW_PADDING_PX}px !important;
+        padding-bottom: ${ROW_PADDING_PX}px !important;
       }
 
       .${MAIN_IMAGE_CLASS} {
@@ -210,7 +237,7 @@
         const imageBlockHeight = imageBox.offsetHeight;
         const nonImageHeight = Math.max(0, totalHeight - imageBlockHeight);
 
-        const allowedImageHeight = Math.max(MIN_IMAGE_HEIGHT, availableHeight - nonImageHeight - 6);
+        const allowedImageHeight = Math.max(MIN_IMAGE_HEIGHT, availableHeight - nonImageHeight - 2);
         img.style.maxHeight = allowedImageHeight + "px";
     }
 
